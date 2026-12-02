@@ -1,6 +1,5 @@
-// A small seeded random number generator (mulberry32): the same seed gives the same game,
+// A small seeded random number generator (mulberry32): the same seed gives the same run,
 // which is what makes the screenshot scenes repeatable.
-
 export function createRandom(seed) {
   let a = seed | 0;
   return function random() {
@@ -9,4 +8,16 @@ export function createRandom(seed) {
     t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
+}
+
+/** Shuffle a copy of `items` with the seeded random, and return it. */
+export function shuffled(items, random) {
+  const out = items.slice();
+  for (let i = out.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(random() * (i + 1));
+    const tmp = out[i];
+    out[i] = out[j];
+    out[j] = tmp;
+  }
+  return out;
 }
